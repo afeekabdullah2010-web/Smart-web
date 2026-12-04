@@ -59,6 +59,12 @@ def build(destination=DESTINATION):
             content=add_site_credit((SOURCE/name).read_text())
             target.write_text(content.replace('</head>',config+'</head>'))
         else:shutil.copyfile(SOURCE/name,target)
+    founder_photo=REPO/'CEO .png'
+    if not founder_photo.is_file():
+        raise FileNotFoundError('CEO .png was not found in the repository root')
+    founder_photo_target=destination/'assets'/'CEO.png'
+    founder_photo_target.parent.mkdir(parents=True,exist_ok=True)
+    shutil.copyfile(founder_photo,founder_photo_target)
     (destination/'hosting-config.js').write_text('window.SMART_POWER_HOSTING = {"formMode":"backend","database":true};\n')
     templates={}
     for name in app.ADMIN_PAGES|set(app.ROLE_PAGES):
