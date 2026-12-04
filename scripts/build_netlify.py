@@ -13,19 +13,35 @@ DESTINATION = REPO / 'dist/site'
 
 
 def add_site_credit(html):
-    credit = '<p class="site-credit">Website edited by: <strong>Afeek_0x1337 Technology</strong></p>'
     start = html.find('<footer')
     end = html.find('</footer>', start) if start >= 0 else -1
-    if start < 0 or end < 0 or 'site-credit' in html[start:end]:
+    if start < 0 or end < 0:
         return html
-    footer = html[start:end]
-    closing_small = re.search(r'</small>', footer, flags=re.IGNORECASE)
-    if closing_small:
-        insert_at = closing_small.end()
-        footer = footer[:insert_at] + credit + footer[insert_at:]
-    else:
-        footer += credit
-    return html[:start] + footer + html[end:]
+
+    footer = html[start:end + len('</footer>')]
+    brand = re.search(r'<a\s+class="brand"\b.*?</a>', footer, flags=re.DOTALL)
+    copyright = re.search(r'<small\b[^>]*>\s*©.*?</small>', footer, flags=re.DOTALL)
+    tagline = re.search(r'<p\b[^>]*>\s*Built with clarity\. Delivered with care\.\s*</p>', footer, flags=re.DOTALL)
+    admin = re.search(r'<a\s+class="portal-btn"\b.*?</a>', footer, flags=re.DOTALL)
+
+    if not (brand and copyright and tagline):
+        return html[:end] + '<p class="site-credit">Website edited by: <a href="https://anzar-afeek-portfolio.netlify.app/" target="_blank" rel="noopener noreferrer"><strong>Afeek_0x1337 Technology</strong></a></p>' + html[end:]
+
+    admin_link = admin.group(0) if admin else ''
+    updated_footer = (
+        '<footer class="site-footer">'
+        '<div class="site-footer-left">'
+        + brand.group(0)
+        + copyright.group(0)
+        + admin_link
+        + '</div>'
+        + '<p class="footer-tagline">Built with clarity. Delivered with care.</p>'
+        + '<p class="site-credit">Website edited by: '
+        + '<a href="https://anzar-afeek-portfolio.netlify.app/" target="_blank" rel="noopener noreferrer">'
+        + '<strong>Afeek_0x1337 Technology</strong></a></p>'
+        + '</footer>'
+    )
+    return html[:start] + updated_footer + html[end + len('</footer>'):]
 
 
 def build(destination=DESTINATION):
@@ -36,7 +52,7 @@ def build(destination=DESTINATION):
     destination.mkdir(parents=True)
     public={name for name in app.PUBLIC_FILES if name.endswith('.html')}|{'public.css','public.js','i18n.js','assets/smart-power-logo.png'}
     assets={'app.js','app.css','auth.css','profile.js','staff.js'}
-    config='<link rel="icon" type="image/png" href="/assets/smart-power-logo.png"><script src="/hosting-config.js"></script><style>.site-credit{margin:.55rem 0 0;color:#7896a8;font-size:.72rem;line-height:1.5}.site-credit strong{color:#d7eaf4}</style>'
+    config='<link rel="icon" type="image/png" href="/assets/smart-power-logo.png"><script src="/hosting-config.js"></script><style>footer.site-footer{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);align-items:center;gap:1.5rem}footer.site-footer .site-footer-left{justify-self:start;display:flex;flex-direction:column;align-items:flex-start;gap:.7rem}footer.site-footer .site-footer-left>small{color:#7896a8;font-size:.72rem}footer.site-footer .site-footer-left .portal-btn{align-self:flex-start}footer.site-footer .footer-tagline{justify-self:center;text-align:center;margin:0;color:#7896a8;font-size:.78rem}footer.site-footer .site-credit{justify-self:end;text-align:right;margin:0;color:#7896a8;font-size:.72rem;line-height:1.5}footer.site-footer .site-credit a{color:#d7eaf4;text-decoration:underline;text-underline-offset:3px}footer.site-footer .site-credit a:hover{color:#78bee9}@media(max-width:760px){footer.site-footer{grid-template-columns:1fr;gap:1.2rem}footer.site-footer .footer-tagline{justify-self:start;text-align:left}footer.site-footer .site-credit{justify-self:start;text-align:left}}</style>'
     for name in sorted(public|assets):
         target=destination/name;target.parent.mkdir(parents=True,exist_ok=True)
         if name.endswith('.html'):
