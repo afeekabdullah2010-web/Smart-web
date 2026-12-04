@@ -19,19 +19,17 @@ def add_site_credit(html):
         return html
 
     footer = html[start:end + len('</footer>')]
-    brand = re.search(r'<a\s+class="brand"\b.*?</a>', footer, flags=re.DOTALL)
     copyright = re.search(r'<small\b[^>]*>\s*©.*?</small>', footer, flags=re.DOTALL)
     tagline = re.search(r'<p\b[^>]*>\s*Built with clarity\. Delivered with care\.\s*</p>', footer, flags=re.DOTALL)
     admin = re.search(r'<a\s+class="portal-btn"\b.*?</a>', footer, flags=re.DOTALL)
 
-    if not (brand and copyright and tagline):
-        return html[:end] + '<p class="site-credit">Website edited by: <a href="https://anzar-afeek-portfolio.netlify.app/" target="_blank" rel="noopener noreferrer"><strong>Afeek_0x1337 Technology</strong></a></p>' + html[end:]
+    if not (copyright and tagline):
+        return html
 
     admin_link = admin.group(0) if admin else ''
     updated_footer = (
         '<footer class="site-footer">'
         '<div class="site-footer-left">'
-        + brand.group(0)
         + copyright.group(0)
         + admin_link
         + '</div>'
@@ -52,7 +50,7 @@ def build(destination=DESTINATION):
     destination.mkdir(parents=True)
     public={name for name in app.PUBLIC_FILES if name.endswith('.html')}|{'public.css','public.js','i18n.js','assets/smart-power-logo.png'}
     assets={'app.js','app.css','auth.css','profile.js','staff.js'}
-    config='<link rel="icon" type="image/png" href="/assets/smart-power-logo.png"><script src="/hosting-config.js"></script><style>footer.site-footer{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);align-items:center;gap:.85rem;padding:.75rem 4vw}footer.site-footer .site-footer-left{justify-self:start;display:grid;grid-template-columns:40px auto;grid-template-rows:auto auto;align-items:center;column-gap:.6rem;row-gap:.25rem}footer.site-footer .site-footer-left .brand{grid-column:1;grid-row:1/3;gap:.4rem;min-width:0}footer.site-footer .site-footer-left .brand img{width:36px;height:42px}footer.site-footer .site-footer-left>small{grid-column:2;grid-row:1;margin:0;font-size:.65rem}footer.site-footer .site-footer-left .portal-btn{grid-column:2;grid-row:2;align-self:start;padding:.35rem .55rem;font-size:.58rem;border-radius:5px}footer.site-footer .footer-tagline{justify-self:center;text-align:center;margin:0;color:#7896a8;font-size:.7rem}footer.site-footer .site-credit{justify-self:end;text-align:right;margin:0;color:#7896a8;font-size:.65rem;line-height:1.5}footer.site-footer .site-credit a{color:#d7eaf4;text-decoration:underline;text-underline-offset:3px}footer.site-footer .site-credit a:hover{color:#78bee9}@media(max-width:760px){footer.site-footer{grid-template-columns:1fr;gap:.75rem;padding:.75rem 6vw}footer.site-footer .footer-tagline{justify-self:start;text-align:left}footer.site-footer .site-credit{justify-self:start;text-align:left}}</style>'
+    config='<link rel="icon" type="image/png" href="/assets/smart-power-logo.png"><script src="/hosting-config.js"></script><style>footer.site-footer{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);align-items:center;gap:.5rem;padding:.4rem 2.5vw}footer.site-footer .site-footer-left{justify-self:start;display:flex;align-items:center;gap:.7rem;flex-wrap:wrap}footer.site-footer .site-footer-left>small{margin:0;color:#7896a8;font-size:.62rem;line-height:1.3}footer.site-footer .site-footer-left .portal-btn{align-self:center;padding:.3rem .48rem;font-size:.55rem;border-radius:4px}footer.site-footer .footer-tagline{justify-self:center;text-align:center;margin:0;color:#7896a8;font-size:.62rem;line-height:1.3}footer.site-footer .site-credit{justify-self:end;text-align:right;margin:0;color:#7896a8;font-size:.6rem;line-height:1.35}footer.site-footer .site-credit a{color:#d7eaf4;text-decoration:underline;text-underline-offset:2px}footer.site-footer .site-credit a:hover{color:#78bee9}@media(max-width:760px){footer.site-footer{grid-template-columns:1fr;gap:.4rem;padding:.45rem 5vw}footer.site-footer .site-footer-left{gap:.5rem}footer.site-footer .footer-tagline{justify-self:start;text-align:left}footer.site-footer .site-credit{justify-self:start;text-align:left}}</style>'
     for name in sorted(public|assets):
         target=destination/name;target.parent.mkdir(parents=True,exist_ok=True)
         if name.endswith('.html'):
