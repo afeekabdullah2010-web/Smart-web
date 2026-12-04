@@ -21,7 +21,7 @@ def add_site_credit(html):
     footer = html[start:end + len('</footer>')]
     copyright = re.search(r'<small\b[^>]*>\s*©.*?</small>', footer, flags=re.DOTALL)
     tagline = re.search(r'<p\b[^>]*>\s*Built with clarity\. Delivered with care\.\s*</p>', footer, flags=re.DOTALL)
-    admin = re.search(r'<a\s+class="portal-btn"\b.*?</a>', footer, flags=re.DOTALL)
+    admin = re.search(r'<a\s+class="portal-btn".*?</a>', footer, flags=re.DOTALL)
 
     if not (copyright and tagline):
         return html
