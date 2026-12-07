@@ -61,3 +61,20 @@ footer.site-footer .site-credit{font-size:.65rem}
 @keyframes welcome-sequence{0%,70%{opacity:1;visibility:visible}100%{opacity:0;visibility:hidden}}
 @media(max-width:760px){.site-header{min-height:64px;padding:7px 5vw;gap:.6rem}.site-header .brand img{width:38px;height:48px}.site-header.open nav{top:63px}footer.site-footer{grid-template-columns:1fr;gap:.75rem;padding:.75rem 6vw}footer.site-footer .footer-tagline{justify-self:start;text-align:left}footer.site-footer .site-credit{justify-self:start;text-align:left}}
 @media(prefers-reduced-motion:reduce){.welcome-splash{animation-duration:1ms}}
+
+/* Company construction photos from the repository assets folder. */
+.hero-skyline img{width:100%;height:100%;display:block;object-fit:cover;object-position:center 48%;animation:skyline-zoom 18s ease-out both}
+.welcome-art .welcome-photo{position:absolute;inset:0;width:100%;height:100%;min-height:inherit;display:block;object-fit:cover}
+.service-art img{width:100%;height:100%;display:block;object-fit:cover;transition:transform .5s}
+.engineering-card:hover .service-art img{transform:scale(1.04)}
+.service-detail-art{overflow:hidden;background:#d7e7ee}
+.service-detail-art .service-photo{display:block;width:100%;height:100%;min-height:280px;object-fit:cover}
+.project-visual .project-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.project .project-photo{position:absolute;inset:0;z-index:0;width:100%;height:100%;object-fit:cover}
+.project:before{z-index:1}.project>*{z-index:2}
+.construction-photo-gallery{padding:20px 7.5vw 75px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.construction-photo-gallery figure{margin:0;background:#fff;border:1px solid #d7e4eb;overflow:hidden}
+.construction-photo-gallery img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
+.construction-photo-gallery figcaption{padding:12px 14px;color:#315a73;font-size:12px;font-weight:700}
+@media(max-width:760px){.hero-skyline img{object-position:58% center}.construction-photo-gallery{padding:10px 7vw 50px;grid-template-columns:1fr 1fr;gap:10px}.construction-photo-gallery figcaption{padding:10px;font-size:11px}}
+@media(max-width:440px){.construction-photo-gallery{grid-template-columns:1fr}}
